@@ -8,8 +8,7 @@ import { EVENT_NOTE, EVENTS, EXTRAS, SERVICES, SPECIALTIES, SQUAD, STEPS, SUPPLE
 
 /* ══ Secciones de /servicios (rediseño minimalista) ═════════
    Sigue el prototipo aprobado (Servicios.dc.html) y comparte con la home y /precios los helpers de HomeSections.jsx
-   (titulares, eyebrows, botones en píldora, espaciados, foto con zoom). Textos y precios: src/data/servicios.js.
-   El plan Peak ya no se vende en esta página. */
+   (titulares, eyebrows, botones en píldora, espaciados, foto con zoom). Textos y precios: src/data/servicios.js. */
 
 const CHIP = 'rounded-full border border-white/35 px-[18px] py-2 text-xs font-semibold uppercase tracking-[2px]'
 const CARD = 'transition-transform duration-[350ms] motion-safe:hover:-translate-y-2'

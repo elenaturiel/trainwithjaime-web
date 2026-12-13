@@ -1,4 +1,4 @@
-// Planes de precios. Los botones enlazan a /contacto?plan=<id> (y &semanas=<n> en Peak).
+// Planes de precios. Los botones enlazan a /contacto?plan=<id>.
 // Los elementos de `features` pueden ser texto o { title, note } (título + frase explicativa debajo).
 
 // ✏️ Editables: plan MVP (precio fundador) y sesión extra.
@@ -87,44 +87,6 @@ export const PRICING = [
     ],
     extra: `¿Quieres más? Sesión extra de 1 h con Jaime: ${EXTRA_SESSION_PRICE}.`,
   },
-  {
-    id: 'peak',
-    name: 'Peak',
-    tagline: 'Prepárate para tu día. Fecha, plan y objetivo claros.',
-    tag: 'A medida',
-    lead: 'Todo lo de MVP, hecho a tu medida.',
-    period: '/pack',
-    summary: 'Pack a medida para tu prueba: 8, 10 o 12 semanas.',
-    cta: 'Voy a por mi Peak',
-    // Pack cerrado: el precio depende de las semanas elegidas.
-    // ⚠️ No pongas HYROX entre las pruebas: HYROX tiene su propio plan y su precio es siempre a consultar.
-    options: [
-      { weeks: 8, price: '149€', events: '10K' },
-      { weeks: 10, price: '179€', events: 'Media maratón' },
-      { weeks: 12, price: '209€', events: 'Trail corto' },
-    ],
-    note: '¿Preparas otra prueba? Consulta con Jaime para entrenamientos de pruebas personalizadas.',
-    defaultWeeks: 10,
-    features: [
-      'Todo lo de MVP',
-      {
-        title: 'Sesión de arranque 1:1 (45 min)',
-        note: 'Una llamada para conocerte y fijar tu objetivo, tu nivel y tu calendario.',
-      },
-      'Entrenamiento 100% personalizado para tu evento',
-      {
-        title: 'Menú y plan nutricional a medida',
-        note: 'Se ajusta cada semana según cómo te vaya el entrenamiento.',
-      },
-      'Análisis de técnica en vídeo ilimitado',
-      {
-        title: 'Plan del día del evento',
-        note: 'Tu guía para el gran día: ritmos, qué comer y beber, y cuándo.',
-      },
-      'Seguimiento semanal prioritario por WhatsApp',
-      'Comunidad WhatsApp incluida',
-    ],
-  },
 ]
 
 // Plan HYROX: precio a consultar con Jaime (es personalizado), por eso va aparte de los planes con precio (y fuera de la tabla comparativa).
@@ -147,39 +109,32 @@ export const COMPARE_GROUPS = [
   {
     title: 'Entrenamiento',
     rows: [
-      { label: 'Plan de entrenamiento personalizado', note: 'Gym o running, tú eliges.', values: { rookie: true, allin: true, mvp: true, peak: '100% para tu evento' } },
-      { label: 'Análisis de técnica en vídeo', values: { rookie: 'Limitado', allin: 'Ilimitado', mvp: 'Ilimitado', peak: 'Ilimitado' } },
-      { label: 'Test inicial y retest cada 4 semanas', note: 'Repetimos las pruebas del principio para que veas cuánto has mejorado.', values: { rookie: false, allin: false, mvp: true, peak: true } },
+      { label: 'Plan de entrenamiento personalizado', note: 'Gym o running, tú eliges.', values: { rookie: true, allin: true, mvp: true } },
+      { label: 'Análisis de técnica en vídeo', values: { rookie: 'Limitado', allin: 'Ilimitado', mvp: 'Ilimitado' } },
+      { label: 'Test inicial y retest cada 4 semanas', note: 'Repetimos las pruebas del principio para que veas cuánto has mejorado.', values: { rookie: false, allin: false, mvp: true } },
     ],
   },
   {
     title: 'Nutrición',
     rows: [
-      { label: 'Plan nutricional', note: 'Pensado para presupuesto de estudiante.', values: { rookie: false, allin: true, mvp: true, peak: 'A medida, ajustado cada semana' } },
-      { label: 'Recetas Mercadona, tuppers y comer fuera', values: { rookie: false, allin: true, mvp: true, peak: true } },
+      { label: 'Plan nutricional', note: 'Pensado para presupuesto de estudiante.', values: { rookie: false, allin: true, mvp: true } },
+      { label: 'Recetas Mercadona, tuppers y comer fuera', values: { rookie: false, allin: true, mvp: true } },
     ],
   },
   {
     title: 'Seguimiento con Jaime',
     rows: [
-      { label: 'Revisión por WhatsApp', values: { rookie: 'Cada 15 días', allin: 'Semanal', mvp: 'Semanal', peak: 'Semanal prioritaria' } },
-      { label: 'Videollamada mensual con Jaime', note: 'Para hablar de tu plan y de todo lo que necesites.', values: { rookie: false, allin: '1 al mes', mvp: '1 al mes', peak: '1 al mes' } },
-      { label: 'Entrenos en directo con Jaime', note: 'Por videollamada, durante toda la sesión.', values: { rookie: false, allin: false, mvp: '2 al mes (~1 h)', peak: '2 al mes (~1 h)' } },
-      { label: 'Resumen de cada sesión en la plataforma', note: 'Tus 3 objetivos hasta la siguiente sesión quedan guardados.', values: { rookie: false, allin: false, mvp: true, peak: true } },
-      { label: 'Respuesta prioritaria por WhatsApp', values: { rookie: false, allin: false, mvp: true, peak: true } },
-    ],
-  },
-  {
-    title: 'Para tu evento',
-    rows: [
-      { label: 'Sesión de arranque 1:1 (45 min)', note: 'Fijamos tu objetivo, tu nivel y tu calendario.', values: { rookie: false, allin: false, mvp: false, peak: true } },
-      { label: 'Plan del día del evento', note: 'Ritmos, qué comer y beber, y cuándo.', values: { rookie: false, allin: false, mvp: false, peak: true } },
+      { label: 'Revisión por WhatsApp', values: { rookie: 'Cada 15 días', allin: 'Semanal', mvp: 'Semanal' } },
+      { label: 'Videollamada mensual con Jaime', note: 'Para hablar de tu plan y de todo lo que necesites.', values: { rookie: false, allin: '1 al mes', mvp: '1 al mes' } },
+      { label: 'Entrenos en directo con Jaime', note: 'Por videollamada, durante toda la sesión.', values: { rookie: false, allin: false, mvp: '2 al mes (~1 h)' } },
+      { label: 'Resumen de cada sesión en la plataforma', note: 'Tus 3 objetivos hasta la siguiente sesión quedan guardados.', values: { rookie: false, allin: false, mvp: true } },
+      { label: 'Respuesta prioritaria por WhatsApp', values: { rookie: false, allin: false, mvp: true } },
     ],
   },
   {
     title: 'Comunidad',
     rows: [
-      { label: 'Comunidad WhatsApp', note: 'Tips semanales y reto mensual.', values: { rookie: true, allin: true, mvp: true, peak: true } },
+      { label: 'Comunidad WhatsApp', note: 'Tips semanales y reto mensual.', values: { rookie: true, allin: true, mvp: true } },
     ],
   },
 ]

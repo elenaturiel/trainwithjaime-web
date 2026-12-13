@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: '¿Cómo funciona el seguimiento?',
-    a: 'Depende del plan: en Rookie, revisión por WhatsApp cada 15 días; en All In, MVP y Peak, revisión semanal (All In incluye además una videollamada al mes; MVP mantiene esa videollamada y añade 2 entrenos al mes en directo con Jaime). Y si te surge una duda antes de entrenar, me escribes.',
+    a: 'Depende del plan: en Rookie, revisión por WhatsApp cada 15 días; en All In y MVP, revisión semanal (All In incluye además una videollamada al mes; MVP mantiene esa videollamada y añade 2 entrenos al mes en directo con Jaime). Y si te surge una duda antes de entrenar, me escribes.',
   },
   {
     q: '¿Hay descuento para universitarios?',
@@ -52,8 +52,8 @@ const labelCls = 'mb-2 block text-xs font-semibold uppercase tracking-[0.18em] t
 // y en el email que recibe Jaime (asunto, plan y campo "origen"); en la hoja de Google queda dentro de la columna "Plan".
 const ORIGIN_HYROX = 'Página HYROX'
 
-function ContactForm({ plan, weeks, initialCode, testPlan, fromHyrox }) {
-  const basePlan = plan ? `${PLANS[plan]}${weeks ? ` · ${weeks} semanas` : ''}` : null
+function ContactForm({ plan, initialCode, testPlan, fromHyrox }) {
+  const basePlan = plan ? PLANS[plan] : null
   const planLabel = basePlan && fromHyrox ? `${basePlan} · viene de la página HYROX` : basePlan
   const formRef = useRef(null)
   const codeRef = useRef(null)
@@ -561,8 +561,6 @@ export default function Contacto() {
   const [params] = useSearchParams()
   const planParam = params.get('plan')
   const plan = planParam && PLANS[planParam] ? planParam : null
-  const weeksParam = params.get('semanas')
-  const weeks = plan === 'peak' && ['8', '10', '12'].includes(weeksParam) ? weeksParam : null
   const initialCode = normalizeCode(params.get('codigo') || '')
   const testParam = params.get('test')
   const testPlan = testParam && PLANS[testParam] ? testParam : null
@@ -581,7 +579,7 @@ export default function Contacto() {
         <section className="bg-ink py-20 md:py-28">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
             <Reveal as="div">
-              <ContactForm plan={plan} weeks={weeks} initialCode={initialCode} testPlan={testPlan} fromHyrox={fromHyrox} />
+              <ContactForm plan={plan} initialCode={initialCode} testPlan={testPlan} fromHyrox={fromHyrox} />
             </Reveal>
 
             <Reveal as="aside" className="flex flex-col gap-10">
