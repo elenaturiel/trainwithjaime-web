@@ -7,6 +7,7 @@ import { BTN, BTN_O, Eyebrow, H2, LIGHT_BLUE, LINE, SECTION, WRAP } from './Home
 import { TEST } from '../config.js'
 import {
   COMPARE_GROUPS,
+  DISCOUNT_RULE,
   EXTRA_SESSION_PRICE,
   HYROX_PLAN,
   MVP_PRICE,
@@ -212,6 +213,7 @@ export function Discounts() {
             Entrar con mi squad →
           </Link>
         </Reveal>
+        <p className="text-[15px] font-semibold text-white md:col-span-2">{DISCOUNT_RULE}</p>
       </div>
     </section>
   )
@@ -347,10 +349,10 @@ const FAQ = [
     q: '¿Cómo funciona la primera asesoría?',
     a: `Es gratis y sin compromiso: hablas con Jaime, te conoce, y juntos veis qué plan encaja con tu semana y tu bolsillo. Si no sabes cuál elegir, también puedes hacer antes el test de estudihambre (${TEST.questions} preguntas, ${TEST.duration}).`,
   },
-  { q: '¿Cómo consigo el descuento universitario?', a: 'Con carné universitario tienes un −10%. Se verifica cuando hablas con Jaime.' },
+  { q: '¿Cómo consigo el descuento universitario?', a: `Con carné universitario tienes un −10%. Se verifica cuando hablas con Jaime. ${DISCOUNT_RULE}` },
   {
     q: '¿Y el descuento de squad?',
-    a: 'Si os apuntáis 2 amigos, −15% cada uno; si sois 3 o más, −25%. El alta es conjunta y vale para Rookie y All In.',
+    a: `Si os apuntáis 2 amigos, −15% cada uno; si sois 3 o más, −25%. El alta es conjunta y vale para Rookie y All In. ${DISCOUNT_RULE}`,
   },
   {
     q: '¿Qué es el precio fundador del MVP?',

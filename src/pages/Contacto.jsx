@@ -7,6 +7,7 @@ import Button from '../components/Button.jsx'
 import { Reveal } from '../components/Reveal.jsx'
 import { CheckIcon, InstagramIcon, MailIcon, PlusIcon, UsersIcon, WhatsAppIcon } from '../components/Icons.jsx'
 import { normalizeCode, referral } from '../lib/referral.js'
+import { DISCOUNT_RULE } from '../data/pricing.js'
 import {
   EMAIL,
   FORMSPREE_ENDPOINT,
@@ -35,7 +36,7 @@ const FAQ = [
   },
   {
     q: '¿Hay descuento para universitarios?',
-    a: 'Sí: un 10% con carné universitario. Se verifica al hablar con Jaime. Y si te apuntas con amigos, tienes también el descuento squad.',
+    a: `Sí: un 10% con carné universitario. Se verifica al hablar con Jaime. Si te apuntas con amigos, tienes el descuento squad. ${DISCOUNT_RULE}`,
   },
   {
     q: '¿Tengo que estar en Pamplona?',
@@ -310,6 +311,7 @@ function ContactForm({ plan, weeks, initialCode, testPlan, fromHyrox }) {
         <legend className="flex items-center gap-2 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
           <UsersIcon className="h-4 w-4" /> Descuentos
         </legend>
+        <p className="mb-6 text-sm font-semibold text-fg">{DISCOUNT_RULE}</p>
 
         <label className="mb-6 flex cursor-pointer items-start gap-3 border-b border-line pb-6">
           <input type="checkbox" name="carne_universitario" value="Sí (verificar al hablar)" className="peer sr-only" />
