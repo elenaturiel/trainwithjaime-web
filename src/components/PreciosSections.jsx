@@ -7,6 +7,7 @@ import { BTN, BTN_O, Eyebrow, H2, LIGHT_BLUE, LINE, SECTION, WRAP } from './Home
 import { TEST } from '../config.js'
 import {
   COMPARE_GROUPS,
+  DISCOUNT_RULE,
   EXTRA_SESSION_PRICE,
   HYROX_PLAN,
   MVP_PRICE,
@@ -18,9 +19,9 @@ import {
 /* ══ Secciones de /precios (rediseño minimalista) ═══════════
    Sigue el prototipo aprobado (Precios.dc.html) y comparte con la home los helpers de HomeSections.jsx (titulares,
    eyebrows, botones en píldora, espaciados). Planes, precios, prestaciones y tabla salen de src/data/pricing.js
-   (la misma fuente que el resto de la web). Peak ya no se ofrece: se filtra aquí y en la tabla. */
+   (la misma fuente que el resto de la web). */
 
-const PLANS = PRICING.filter((p) => p.id !== 'peak')
+const PLANS = PRICING
 
 /* ── 1 · Hero ───────────────────────────────────────────── */
 const CHIPS = ['Primera asesoría gratis', '−10% con carné universitario', 'Hasta −25% en squad']
@@ -212,13 +213,13 @@ export function Discounts() {
             Entrar con mi squad →
           </Link>
         </Reveal>
+        <p className="text-[15px] font-semibold text-white md:col-span-2">{DISCOUNT_RULE}</p>
       </div>
     </section>
   )
 }
 
 /* ── 4 · Tabla comparativa (cabecera fija) ──────────────── */
-// Sin Peak, las filas que solo eran de ese plan (p. ej. "Para tu evento") se quedan vacías y se descartan.
 const GROUPS = COMPARE_GROUPS.map((g) => ({ ...g, rows: g.rows.filter((r) => PLANS.some((p) => r.values[p.id])) })).filter((g) => g.rows.length)
 
 const COLS = 'grid grid-cols-[1.5fr_1fr_1fr_1fr] md:grid-cols-[2.2fr_1fr_1fr_1fr]'
@@ -347,10 +348,10 @@ const FAQ = [
     q: '¿Cómo funciona la primera asesoría?',
     a: `Es gratis y sin compromiso: hablas con Jaime, te conoce, y juntos veis qué plan encaja con tu semana y tu bolsillo. Si no sabes cuál elegir, también puedes hacer antes el test de estudihambre (${TEST.questions} preguntas, ${TEST.duration}).`,
   },
-  { q: '¿Cómo consigo el descuento universitario?', a: 'Con carné universitario tienes un −10%. Se verifica cuando hablas con Jaime.' },
+  { q: '¿Cómo consigo el descuento universitario?', a: `Con carné universitario tienes un −10%. Se verifica cuando hablas con Jaime. ${DISCOUNT_RULE}` },
   {
     q: '¿Y el descuento de squad?',
-    a: 'Si os apuntáis 2 amigos, −15% cada uno; si sois 3 o más, −25%. El alta es conjunta y vale para Rookie y All In.',
+    a: `Si os apuntáis 2 amigos, −15% cada uno; si sois 3 o más, −25%. El alta es conjunta y vale para Rookie y All In. ${DISCOUNT_RULE}`,
   },
   {
     q: '¿Qué es el precio fundador del MVP?',

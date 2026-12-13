@@ -7,6 +7,7 @@ import Button from '../components/Button.jsx'
 import { Reveal } from '../components/Reveal.jsx'
 import { CheckIcon, InstagramIcon, MailIcon, PlusIcon, UsersIcon, WhatsAppIcon } from '../components/Icons.jsx'
 import { normalizeCode, referral } from '../lib/referral.js'
+import { DISCOUNT_RULE } from '../data/pricing.js'
 import {
   EMAIL,
   FORMSPREE_ENDPOINT,
@@ -31,11 +32,11 @@ const FAQ = [
   },
   {
     q: '¿Cómo funciona el seguimiento?',
-    a: 'Depende del plan: en Rookie, revisión por WhatsApp cada 15 días; en All In, MVP y Peak, revisión semanal (All In incluye además una videollamada al mes; MVP mantiene esa videollamada y añade 2 entrenos al mes en directo con Jaime). Y si te surge una duda antes de entrenar, me escribes.',
+    a: 'Depende del plan: en Rookie, revisión por WhatsApp cada 15 días; en All In y MVP, revisión semanal (All In incluye además una videollamada al mes; MVP mantiene esa videollamada y añade 2 entrenos al mes en directo con Jaime). Y si te surge una duda antes de entrenar, me escribes.',
   },
   {
     q: '¿Hay descuento para universitarios?',
-    a: 'Sí: un 10% con carné universitario. Se verifica al hablar con Jaime. Y si te apuntas con amigos, tienes también el descuento squad.',
+    a: `Sí: un 10% con carné universitario. Se verifica al hablar con Jaime. Si te apuntas con amigos, tienes el descuento squad. ${DISCOUNT_RULE}`,
   },
   {
     q: '¿Tengo que estar en Pamplona?',
@@ -51,8 +52,8 @@ const labelCls = 'mb-2 block text-xs font-semibold uppercase tracking-[0.18em] t
 // y en el email que recibe Jaime (asunto, plan y campo "origen"); en la hoja de Google queda dentro de la columna "Plan".
 const ORIGIN_HYROX = 'Página HYROX'
 
-function ContactForm({ plan, weeks, initialCode, testPlan, fromHyrox }) {
-  const basePlan = plan ? `${PLANS[plan]}${weeks ? ` · ${weeks} semanas` : ''}` : null
+function ContactForm({ plan, initialCode, testPlan, fromHyrox }) {
+  const basePlan = plan ? PLANS[plan] : null
   const planLabel = basePlan && fromHyrox ? `${basePlan} · viene de la página HYROX` : basePlan
   const formRef = useRef(null)
   const codeRef = useRef(null)
@@ -310,6 +311,7 @@ function ContactForm({ plan, weeks, initialCode, testPlan, fromHyrox }) {
         <legend className="flex items-center gap-2 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
           <UsersIcon className="h-4 w-4" /> Descuentos
         </legend>
+        <p className="mb-6 text-sm font-semibold text-fg">{DISCOUNT_RULE}</p>
 
         <label className="mb-6 flex cursor-pointer items-start gap-3 border-b border-line pb-6">
           <input type="checkbox" name="carne_universitario" value="Sí (verificar al hablar)" className="peer sr-only" />
@@ -559,8 +561,6 @@ export default function Contacto() {
   const [params] = useSearchParams()
   const planParam = params.get('plan')
   const plan = planParam && PLANS[planParam] ? planParam : null
-  const weeksParam = params.get('semanas')
-  const weeks = plan === 'peak' && ['8', '10', '12'].includes(weeksParam) ? weeksParam : null
   const initialCode = normalizeCode(params.get('codigo') || '')
   const testParam = params.get('test')
   const testPlan = testParam && PLANS[testParam] ? testParam : null
@@ -579,7 +579,7 @@ export default function Contacto() {
         <section className="bg-ink py-20 md:py-28">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
             <Reveal as="div">
-              <ContactForm plan={plan} weeks={weeks} initialCode={initialCode} testPlan={testPlan} fromHyrox={fromHyrox} />
+              <ContactForm plan={plan} initialCode={initialCode} testPlan={testPlan} fromHyrox={fromHyrox} />
             </Reveal>
 
             <Reveal as="aside" className="flex flex-col gap-10">

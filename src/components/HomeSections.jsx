@@ -10,7 +10,7 @@ import { ReviewsSlider, ChangesSlider } from './ReviewSliders.jsx'
 import { EASE } from '../lib/motion.js'
 import { useReviews } from '../lib/resenas.js'
 import { REAL_TESTIMONIALS as TESTIMONIALS, TEST } from '../config.js'
-import { HYROX_PLAN, PRICING } from '../data/pricing.js'
+import { DISCOUNT_RULE, HYROX_PLAN, PRICING } from '../data/pricing.js'
 import { HYROX_CONTACT } from '../data/hyroxPlan.js'
 
 /* ══ Secciones de la home (rediseño minimalista) ═══════════
@@ -311,9 +311,9 @@ export function HyroxSection() {
 }
 
 /* ── 8 · Precios ────────────────────────────────────────── */
-// Precios, resúmenes, insignias y enlaces: de src/data/pricing.js (los mismos que /precios). Peak no se muestra en la home.
+// Precios, resúmenes, insignias y enlaces: de src/data/pricing.js (los mismos que /precios).
 // Las listas cortas con ✓ son las del prototipo (resumen de las prestaciones completas).
-const HOME_PLANS = PRICING.filter((p) => p.id !== 'peak')
+const HOME_PLANS = PRICING
 const BULLETS = {
   rookie: ['Entrenamiento personalizado', 'Revisión por WhatsApp cada 15 días'],
   allin: ['Entrenamiento personalizado', 'Nutrición', 'Revisión semanal', 'Videollamada mensual'],
@@ -414,6 +414,7 @@ export function PricingSection() {
             </Link>
           </div>
         </div>
+        <p className="mt-8 text-sm text-white/70">{DISCOUNT_RULE}</p>
       </div>
     </section>
   )
@@ -659,7 +660,7 @@ const FAQ = [
   },
   {
     q: '¿Cómo funcionan los descuentos?',
-    a: '−10% con carné universitario, que se verifica cuando hablas con Jaime. Y −15% cada uno si os apuntáis 2 amigos, o −25% si sois 3 o más (alta conjunta en Rookie y All In).',
+    a: `−10% con carné universitario, que se verifica cuando hablas con Jaime. Y −15% cada uno si os apuntáis 2 amigos, o −25% si sois 3 o más (alta conjunta en Rookie y All In). ${DISCOUNT_RULE}`,
   },
   {
     q: '¿Necesito ir al gimnasio?',

@@ -73,10 +73,12 @@ export const SUPPLEMENT = {
 }
 
 // Squad: texto de siempre (antes en PlanExtras) y los dos descuentos.
+import { DISCOUNT_RULE } from './pricing.js'
 export const SQUAD = {
   title: ['Entrena con', 'tu gente.'],
   intro: 'Los mejores resultados no se consiguen solo. Si te apuntas con tus amigos, todos ahorráis.',
   note: 'Alta conjunta, aplicable a Rookie y All In. Ideal para grupos de la uni, compañeros de piso, o equipos que entrenan juntos para el mismo evento.',
+  rule: DISCOUNT_RULE,
   discounts: [
     { value: '−15%', label: '2 amigos entrando juntos, cada uno' },
     { value: '−25%', label: '3 o más, cada uno' },
@@ -85,6 +87,6 @@ export const SQUAD = {
   href: '/contacto?plan=squad',
 }
 
-// "Prepárate para tu día": pruebas de la lista de siempre (sin plan Peak) y el enlace al plan HYROX.
+// "Prepárate para tu día": pruebas de la lista de siempre y el enlace al plan HYROX.
 export const EVENTS = ['10K', 'Media maratón', 'Trail', 'San Silvestre', 'Oposiciones']
 export const EVENT_NOTE = '¿Preparas otra prueba? Consulta con Jaime para entrenamientos de pruebas personalizadas.'
