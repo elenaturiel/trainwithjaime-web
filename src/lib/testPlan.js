@@ -1,6 +1,5 @@
 // Lógica del test de estudihambre (src/pages/Test.jsx): preguntas, plan recomendado y precio final con descuentos.
 // Sin dependencias de React para poder probarla con node. Precios y planes salen de src/data/pricing.js.
-// El plan Peak ya no se recomienda (lo retiró Jaime el 16 de noviembre).
 
 import { HYROX_PLAN, PRICING } from '../data/pricing.js'
 

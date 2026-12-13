@@ -62,14 +62,13 @@ datos, el formulario se envía igualmente y el email marca el código como "SIN 
 
 `src/pages/Home.jsx` solo fija el orden; cada sección está en `src/components/HomeSections.jsx` (titulares Outfit variable 300/800,
 fondos `theme-dark` / `theme-blue`, 140 px de aire en escritorio). La barra amarilla superior es `TopBar.jsx` (solo en `/`; el
-menú baja 36 px en la home). Los precios salen de `src/data/pricing.js` (Peak no se muestra en la home). Las respuestas del
+menú baja 36 px en la home). Los precios salen de `src/data/pricing.js`. Las respuestas del
 FAQ que empiezan por `[` están pendientes y no se muestran; búscalas con `TODO` en `HomeSections.jsx`.
 
 ## Precios (rediseño minimalista)
 
 `src/pages/Precios.jsx` solo fija el orden; las secciones están en `src/components/PreciosSections.jsx` y reutilizan los helpers de
-`HomeSections.jsx`. Planes, precios, prestaciones y tabla salen de `src/data/pricing.js` (Peak no se muestra; las filas de la tabla
-que eran solo de Peak se descartan solas). Las plazas del precio fundador del MVP se cambian en `MVP_SPOTS` (`pricing.js`): actualizan
+`HomeSections.jsx`. Planes, precios, prestaciones y tabla salen de `src/data/pricing.js`. Las plazas del precio fundador del MVP se cambian en `MVP_SPOTS` (`pricing.js`): actualizan
 la insignia, la tarjeta y la FAQ. El vídeo del hero está en `HeroVideo.jsx` (`/public/hero.mp4`). El CTA final con la ola de letras
 (`WaveCTA.jsx`, CSS puro en `index.css`) lo usan `/` y `/precios`; el resto de páginas siguen con `FinalCTA.jsx`.
 
@@ -78,8 +77,7 @@ la insignia, la tarjeta y la FAQ. El vídeo del hero está en `HeroVideo.jsx` (`
 `src/pages/Servicios.jsx` solo fija el orden; las secciones están en `src/components/ServiciosSections.jsx` (reutilizan los helpers de
 `HomeSections.jsx`) y los textos, chips, pasos, extras y squad salen de `src/data/servicios.js`. Los bloques 01–04 llevan como `id` el
 valor del servicio (`entrenamiento`, `nutricion`, `seguimiento`, `comunidad`), que son las anclas del menú (`/servicios#nutricion`).
-Una descripción de extra que empieza por `[` está pendiente y no se muestra (búscalas con `TODO` en `servicios.js`). El plan Peak ya
-no se vende aquí. El CTA final es `WaveCTA.jsx`, el mismo que la home y `/precios`.
+Una descripción de extra que empieza por `[` está pendiente y no se muestra (búscalas con `TODO` en `servicios.js`). El CTA final es `WaveCTA.jsx`, el mismo que la home y `/precios`.
 
 ## Sobre Jaime (rediseño minimalista)
 
@@ -91,8 +89,7 @@ tiene fotos.
 
 ## Test de estudihambre
 
-`/test` (trainwithjaime.es/test, `src/pages/Test.jsx`): hasta 6 preguntas → recomienda Rookie, All In, MVP o HYROX (Peak ya no se
-recomienda) y enseña el precio final con descuento. Las preguntas, la recomendación y el cálculo viven en `src/lib/testPlan.js`
+`/test` (trainwithjaime.es/test, `src/pages/Test.jsx`): hasta 6 preguntas → recomienda Rookie, All In, MVP o HYROX y enseña el precio final con descuento. Las preguntas, la recomendación y el cálculo viven en `src/lib/testPlan.js`
 (sin React, se puede probar con node). Si el objetivo es un HYROX solo se preguntan 3 cosas y el precio es "a consultar".
 Descuentos: carné universitario −10% (cualquier plan con precio) y squad −15% (2 personas) / −25% (3 o más) solo en Rookie y
 All In; **no se acumulan, se aplica el mayor** (`calcPrice`). Al final hay dos formas de contactar: botón de WhatsApp con el mensaje

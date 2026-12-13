@@ -87,6 +87,6 @@ export const SQUAD = {
   href: '/contacto?plan=squad',
 }
 
-// "Prepárate para tu día": pruebas de la lista de siempre (sin plan Peak) y el enlace al plan HYROX.
+// "Prepárate para tu día": pruebas de la lista de siempre y el enlace al plan HYROX.
 export const EVENTS = ['10K', 'Media maratón', 'Trail', 'San Silvestre', 'Oposiciones']
 export const EVENT_NOTE = '¿Preparas otra prueba? Consulta con Jaime para entrenamientos de pruebas personalizadas.'

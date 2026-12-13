@@ -311,9 +311,9 @@ export function HyroxSection() {
 }
 
 /* ── 8 · Precios ────────────────────────────────────────── */
-// Precios, resúmenes, insignias y enlaces: de src/data/pricing.js (los mismos que /precios). Peak no se muestra en la home.
+// Precios, resúmenes, insignias y enlaces: de src/data/pricing.js (los mismos que /precios).
 // Las listas cortas con ✓ son las del prototipo (resumen de las prestaciones completas).
-const HOME_PLANS = PRICING.filter((p) => p.id !== 'peak')
+const HOME_PLANS = PRICING
 const BULLETS = {
   rookie: ['Entrenamiento personalizado', 'Revisión por WhatsApp cada 15 días'],
   allin: ['Entrenamiento personalizado', 'Nutrición', 'Revisión semanal', 'Videollamada mensual'],

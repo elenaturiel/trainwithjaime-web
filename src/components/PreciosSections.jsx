@@ -19,9 +19,9 @@ import {
 /* ══ Secciones de /precios (rediseño minimalista) ═══════════
    Sigue el prototipo aprobado (Precios.dc.html) y comparte con la home los helpers de HomeSections.jsx (titulares,
    eyebrows, botones en píldora, espaciados). Planes, precios, prestaciones y tabla salen de src/data/pricing.js
-   (la misma fuente que el resto de la web). Peak ya no se ofrece: se filtra aquí y en la tabla. */
+   (la misma fuente que el resto de la web). */
 
-const PLANS = PRICING.filter((p) => p.id !== 'peak')
+const PLANS = PRICING
 
 /* ── 1 · Hero ───────────────────────────────────────────── */
 const CHIPS = ['Primera asesoría gratis', '−10% con carné universitario', 'Hasta −25% en squad']
@@ -220,7 +220,6 @@ export function Discounts() {
 }
 
 /* ── 4 · Tabla comparativa (cabecera fija) ──────────────── */
-// Sin Peak, las filas que solo eran de ese plan (p. ej. "Para tu evento") se quedan vacías y se descartan.
 const GROUPS = COMPARE_GROUPS.map((g) => ({ ...g, rows: g.rows.filter((r) => PLANS.some((p) => r.values[p.id])) })).filter((g) => g.rows.length)
 
 const COLS = 'grid grid-cols-[1.5fr_1fr_1fr_1fr] md:grid-cols-[2.2fr_1fr_1fr_1fr]'
