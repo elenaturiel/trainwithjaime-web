@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.jsx'
 import Button from '../components/Button.jsx'
 import { ArrowIcon, CheckIcon } from '../components/Icons.jsx'
 import { FORMSPREE_ENDPOINT, PLANS, TEST, WHATSAPP_NUMBER } from '../config.js'
+import { DISCOUNT_RULE } from '../data/pricing.js'
 import { calcPrice, planById, recommend, visibleQuestions, whatsappText } from '../lib/testPlan.js'
 
 // Test de estudihambre (trainwithjaime.es/test): hasta 6 preguntas → plan recomendado (Rookie, All In, MVP o HYROX),
@@ -314,7 +315,12 @@ export default function Test() {
                       con alta conjunta.
                     </p>
                   )}
-                  {price.bothTried && <p>Tienes carné y vas con amigos: los descuentos no se suman, se aplica el mayor.</p>}
+                  {!price.consult && (
+                    <p>
+                      {DISCOUNT_RULE}
+                      {price.bothTried && ' Como tienes los dos, aplicamos el mayor.'}
+                    </p>
+                  )}
                   {price.squadNotApplicable && (
                     <p>El descuento squad es solo para Rookie y All In, así que no se aplica a este plan.</p>
                   )}
