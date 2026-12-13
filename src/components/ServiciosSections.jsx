@@ -209,6 +209,7 @@ export function SquadBand() {
           </Reveal>
           <p className="mt-7 text-lg leading-[1.6] text-white/[.92]">{SQUAD.intro}</p>
           <p className="mt-4 text-base leading-[1.6] text-white/85">{SQUAD.note}</p>
+          <p className="mt-4 text-base font-semibold leading-[1.6] text-white">{SQUAD.rule}</p>
           <Button to={SQUAD.href} className={`${BTN} mt-8`}>
             {SQUAD.cta}
           </Button>
