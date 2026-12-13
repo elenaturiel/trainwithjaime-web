@@ -73,10 +73,12 @@ export const SUPPLEMENT = {
 }
 
 // Squad: texto de siempre (antes en PlanExtras) y los dos descuentos.
+import { DISCOUNT_RULE } from './pricing.js'
 export const SQUAD = {
   title: ['Entrena con', 'tu gente.'],
   intro: 'Los mejores resultados no se consiguen solo. Si te apuntas con tus amigos, todos ahorráis.',
   note: 'Alta conjunta, aplicable a Rookie y All In. Ideal para grupos de la uni, compañeros de piso, o equipos que entrenan juntos para el mismo evento.',
+  rule: DISCOUNT_RULE,
   discounts: [
     { value: '−15%', label: '2 amigos entrando juntos, cada uno' },
     { value: '−25%', label: '3 o más, cada uno' },

@@ -7,6 +7,8 @@ export const MVP_PRICE_OLD = '64,90€'
 export const MVP_SPOTS = 3 // plazas que quedan del precio fundador
 export const MVP_BADGE = `Precio fundador · quedan ${MVP_SPOTS} plazas`
 export const EXTRA_SESSION_PRICE = '25 €'
+// Regla de los descuentos (carné universitario −10%, squad −15% / −25%): se enseña en todas las páginas que los mencionan.
+export const DISCOUNT_RULE = 'Los descuentos no son acumulables: se aplica solo uno, el de carné universitario o el de squad.'
 // '24,90€' → 24.9
 export const num = (s) => parseFloat(String(s).replace(',', '.'))
 
