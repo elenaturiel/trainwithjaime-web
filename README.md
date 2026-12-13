@@ -91,10 +91,15 @@ tiene fotos.
 
 ## Test de estudihambre
 
-`/test` (`src/pages/Test.jsx`): 6 preguntas → recomienda Rookie, All In o Peak y lleva a `/contacto?plan=…&test=…` con el plan
-ya puesto (con amigos, `plan=squad`). No guarda datos. Se promociona en: botón principal del hero, tarjeta "¿Tienes
-estudihambre?" de la home, píldora "Test" del menú y franja "¿No sabes qué plan elegir?" bajo los planes. El nº de preguntas
-y la duración que se anuncian salen de `TEST` en `src/config.js`.
+`/test` (trainwithjaime.es/test, `src/pages/Test.jsx`): hasta 6 preguntas → recomienda Rookie, All In, MVP o HYROX (Peak ya no se
+recomienda) y enseña el precio final con descuento. Las preguntas, la recomendación y el cálculo viven en `src/lib/testPlan.js`
+(sin React, se puede probar con node). Si el objetivo es un HYROX solo se preguntan 3 cosas y el precio es "a consultar".
+Descuentos: carné universitario −10% (cualquier plan con precio) y squad −15% (2 personas) / −25% (3 o más) solo en Rookie y
+All In; **no se acumulan, se aplica el mayor** (`calcPrice`). Al final hay dos formas de contactar: botón de WhatsApp con el mensaje
+ya escrito ("Hola Jaime, hice el test de estudihambre y me ha salido que mi plan indicado es …") y un formulario de email que va a
+`/api/lead` (fila en Google Sheets + aviso por Formspree a trainwithjaimesanz@gmail.com; si el servidor no responde, Formspree
+directo). Se promociona en: botón principal del hero, tarjeta de la home, píldora "Test" del menú y franja bajo los planes. El nº
+de preguntas y la duración que se anuncian salen de `TEST` en `src/config.js`.
 
 ## Página y plan HYROX (entrenamiento)
 
